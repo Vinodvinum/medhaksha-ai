@@ -1,0 +1,16 @@
+name: Keep Render Warm
+
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Render health endpoint
+        run: |
+          echo "Pinging backend..."
+          curl -s -o /dev/null -w "%{http_code}" https://medhaksha-ai.onrender.com/health
+          echo " - done"

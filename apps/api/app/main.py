@@ -3,12 +3,14 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.api.routes import admin, assistant, auth, code_execution, courses, examples, progress, projects, quizzes
 from app.core.auth_middleware import AuthContextMiddleware
+from app.core.config import get_settings
 
 app = FastAPI(title='Career Tracks API', version='0.1.0')
+settings = get_settings()
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=['http://localhost:3000', 'http://localhost:3001', 'http://localhost:5173'],
+    allow_origins=settings.cors_origins_list,
     allow_credentials=True,
     allow_methods=['*'],
     allow_headers=['*'],

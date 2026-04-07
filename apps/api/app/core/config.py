@@ -31,6 +31,11 @@ class Settings(BaseSettings):
     redis_rate_limit_prefix: str = 'career_tracks_rl'
     redis_rate_limit_fail_open: bool = False
     protected_rate_limit_per_minute: int = 120
+    cors_allow_origins: str = 'http://localhost:3000,http://localhost:3001,http://localhost:5173'
+
+    @property
+    def cors_origins_list(self) -> list[str]:
+        return [origin.strip() for origin in self.cors_allow_origins.split(',') if origin.strip()]
 
 
 @lru_cache

@@ -1,0 +1,12 @@
+{
+  "name": "medhaksha-edu-hub",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "\"%ProgramFiles%\\nodejs\\node.exe\" scripts/dev.mjs",
+    "build": "\"%ProgramFiles%\\nodejs\\node.exe\" scripts/build.mjs",
+    "lint": "\"%ProgramFiles%\\nodejs\\node.exe\" scripts/lint.mjs",
+    "test": "\"%ProgramFiles%\\nodejs\\node.exe\" scripts/test.mjs"
+  }
+}

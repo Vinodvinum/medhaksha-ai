@@ -1,0 +1,822 @@
+{
+  "version": "1.0.0",
+  "tracks": [
+    {
+      "name": "Data Analyst",
+      "description": "Career-focused track covering analysis fundamentals, SQL, Python, visualization, business analysis, and projects.",
+      "modules": [
+        {
+          "name": "Foundations",
+          "level": "Beginner",
+          "mini_project": "Build a KPI snapshot report from a sample retail dataset.",
+          "lessons": [
+            {
+              "title": "What is Data Analysis",
+              "explanation": "Data analysis means turning raw numbers into decisions. In practice, you define a business question, collect data, clean it, summarize it, and communicate insights.",
+              "code_examples": [
+                {
+                  "language": "Python",
+                  "code": "import pandas as pd\n\ndf = pd.DataFrame({'sales':[100, 120, 90], 'region':['North','South','North']})\nprint(df.groupby('region')['sales'].sum())"
+                },
+                {
+                  "language": "SQL",
+                  "code": "SELECT region, SUM(sales) AS total_sales\nFROM orders\nGROUP BY region;"
+                }
+              ],
+              "exercises": [
+                {
+                  "question": "Write one business question that can be answered with sales and customer data."
+                },
+                {
+                  "question": "Classify columns as numerical or categorical from a sample dataset."
+                }
+              ],
+              "expected_output": "A short analysis plan and basic grouped summary from sample data."
+            }
+          ],
+          "projects": [
+            {
+              "title": "Foundation Analysis Notebook",
+              "description": "Create a notebook that explores sales, identifies top regions, and summarizes basic statistics.",
+              "deliverables": [
+                "Cleaned dataset",
+                "Summary statistics",
+                "3 business insights"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "SQL Mastery",
+          "level": "Beginner",
+          "mini_project": "Build a SQL report pack for weekly business review.",
+          "lessons": [
+            {
+              "title": "SELECT, WHERE, ORDER BY and JOINS",
+              "explanation": "These commands are the core of analyst SQL. You retrieve rows, filter records, sort outputs, and combine tables to answer end-to-end business questions.",
+              "code_examples": [
+                {
+                  "language": "SQL",
+                  "code": "SELECT o.order_id, c.customer_name, o.amount\nFROM orders o\nINNER JOIN customers c ON o.customer_id = c.customer_id\nWHERE o.amount > 500\nORDER BY o.amount DESC;"
+                },
+                {
+                  "language": "Python",
+                  "code": "import sqlite3, pandas as pd\nconn = sqlite3.connect('demo.db')\nquery = \"SELECT * FROM orders WHERE amount > 500\"\nprint(pd.read_sql(query, conn).head())"
+                }
+              ],
+              "exercises": [
+                {
+                  "question": "Write an INNER JOIN query that returns order_id, customer_name, and city."
+                },
+                {
+                  "question": "Write a LEFT JOIN query to list customers with no orders."
+                }
+              ],
+              "expected_output": "Correct SQL queries with expected join behavior and sorted results."
+            }
+          ],
+          "projects": [
+            {
+              "title": "SQL Insights Pack",
+              "description": "Prepare 10 production-style SQL queries for revenue, retention, and product analysis.",
+              "deliverables": [
+                "10 SQL queries",
+                "Result screenshots",
+                "Short interpretation notes"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Python for Data Analysis",
+          "level": "Intermediate",
+          "mini_project": "Automate CSV cleaning using pandas.",
+          "lessons": [
+            {
+              "title": "NumPy and Pandas for Cleaning",
+              "explanation": "Use pandas and NumPy to clean missing values, convert types, remove duplicates, and prepare data for visualization and reporting.",
+              "code_examples": [
+                {
+                  "language": "Python",
+                  "code": "import pandas as pd\n\ndf = pd.read_csv('customers.csv')\ndf = df.drop_duplicates()\ndf['spend'] = df['spend'].fillna(df['spend'].median())\nprint(df.head())"
+                },
+                {
+                  "language": "SQL",
+                  "code": "SELECT customer_id, COALESCE(spend, 0) AS spend\nFROM customers;"
+                }
+              ],
+              "exercises": [
+                {
+                  "question": "Fill null values in spend with median and explain why median is robust."
+                },
+                {
+                  "question": "Convert signup_date to datetime and extract month."
+                }
+              ],
+              "expected_output": "A cleaned dataframe with no critical nulls and proper data types."
+            }
+          ],
+          "projects": [
+            {
+              "title": "Data Cleaning Pipeline",
+              "description": "Build a reusable script that ingests dirty CSV and outputs validated cleaned data.",
+              "deliverables": [
+                "Python cleaning script",
+                "Validation checks",
+                "Before-after quality report"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Data Visualization",
+          "level": "Intermediate",
+          "mini_project": "Create a storytelling dashboard for monthly performance.",
+          "lessons": [
+            {
+              "title": "Matplotlib and Seaborn",
+              "explanation": "Data visualization helps teams quickly understand trends and anomalies. The goal is to choose the right chart and annotate meaningful insights.",
+              "code_examples": [
+                {
+                  "language": "Python",
+                  "code": "import seaborn as sns\nimport matplotlib.pyplot as plt\n\ndf = sns.load_dataset('tips')\nsns.barplot(data=df, x='day', y='total_bill')\nplt.show()"
+                },
+                {
+                  "language": "SQL",
+                  "code": "SELECT order_month, SUM(revenue) AS total_revenue\nFROM monthly_sales\nGROUP BY order_month\nORDER BY order_month;"
+                }
+              ],
+              "exercises": [
+                {
+                  "question": "Plot monthly revenue trend and annotate the highest month."
+                },
+                {
+                  "question": "Choose a chart type for segment share and explain your choice."
+                }
+              ],
+              "expected_output": "Two clear charts with labels and short narrative insights."
+            }
+          ],
+          "projects": [
+            {
+              "title": "Executive Dashboard Prototype",
+              "description": "Design a BI-style dashboard showing revenue trend, top products, and region performance.",
+              "deliverables": [
+                "Dashboard with filters",
+                "Insight memo",
+                "Recommendation slide"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Business Analysis",
+          "level": "Advanced",
+          "mini_project": "Analyze churn drivers and prepare an executive recommendation.",
+          "lessons": [
+            {
+              "title": "KPI Metrics and Case Studies",
+              "explanation": "Business analysis links metrics to strategy. You define KPIs, investigate root causes, and propose actions that can be measured.",
+              "code_examples": [
+                {
+                  "language": "SQL",
+                  "code": "SELECT DATE_TRUNC('month', order_date) AS month,\nSUM(revenue) AS revenue,\nCOUNT(DISTINCT customer_id) AS active_customers\nFROM orders\nGROUP BY 1\nORDER BY 1;"
+                },
+                {
+                  "language": "Python",
+                  "code": "import pandas as pd\n\ndf = pd.read_csv('churn.csv')\nprint(df.groupby('segment')['is_churned'].mean())"
+                }
+              ],
+              "exercises": [
+                {
+                  "question": "Define a KPI tree for subscription revenue."
+                },
+                {
+                  "question": "Write a one-page summary with two retention actions."
+                }
+              ],
+              "expected_output": "A KPI framework and decision memo backed by analysis."
+            }
+          ],
+          "projects": [
+            {
+              "title": "Business Insights Report",
+              "description": "Complete a case study from problem statement to recommendation with measurable KPIs.",
+              "deliverables": [
+                "Analysis notebook",
+                "Dashboard",
+                "Executive report"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Projects",
+          "level": "Advanced",
+          "mini_project": "Ship an analyst portfolio with 3 practical projects.",
+          "lessons": [],
+          "projects": [
+            {
+              "title": "Sales Dashboard",
+              "description": "Build a complete sales dashboard with trends, category performance, and region drill-down.",
+              "deliverables": [
+                "SQL queries",
+                "Dashboard file",
+                "Insight summary"
+              ]
+            },
+            {
+              "title": "Customer Segmentation",
+              "description": "Segment customers using behavior and propose targeted campaigns.",
+              "deliverables": [
+                "Segmentation logic",
+                "Campaign plan",
+                "Impact estimate"
+              ]
+            }
+          ]
+        }
+      ],
+      "capstone_projects": [
+        "Retail Analytics End-to-End",
+        "Subscription Churn Deep Dive",
+        "Marketing Attribution Analysis"
+      ]
+    },
+    {
+      "name": "Data Scientist",
+      "description": "Career-focused track for applied statistics, machine learning, deep learning, and production ML thinking.",
+      "modules": [
+        {
+          "name": "Math & Statistics (Applied)",
+          "level": "Beginner",
+          "mini_project": "Run an A/B test analysis and publish recommendations.",
+          "lessons": [
+            {
+              "title": "Probability, Distributions, Hypothesis Testing",
+              "explanation": "Applied statistics provides confidence in model and product decisions. This lesson covers probability intuition, common distributions, and practical hypothesis tests.",
+              "code_examples": [
+                {
+                  "language": "Python",
+                  "code": "from scipy.stats import ttest_ind\nA = [10, 11, 9, 12]\nB = [12, 14, 13, 15]\nprint(ttest_ind(A, B))"
+                },
+                {
+                  "language": "SQL",
+                  "code": "SELECT variant, AVG(conversion_rate) AS avg_rate\nFROM ab_test_results\nGROUP BY variant;"
+                }
+              ],
+              "exercises": [
+                {
+                  "question": "Formulate null and alternative hypotheses for a conversion experiment."
+                },
+                {
+                  "question": "Interpret p-value 0.03 in a business context."
+                }
+              ],
+              "expected_output": "A clear statistical conclusion and recommendation."
+            }
+          ],
+          "projects": [
+            {
+              "title": "A/B Test Decision Report",
+              "description": "Analyze experiment outcomes and present launch/no-launch recommendation.",
+              "deliverables": [
+                "Test assumptions",
+                "Statistical results",
+                "Decision note"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Advanced Python",
+          "level": "Intermediate",
+          "mini_project": "Build a reusable training pipeline class.",
+          "lessons": [
+            {
+              "title": "OOP and Data Pipelines",
+              "explanation": "Object-oriented design and pipeline structure help keep ML code maintainable and reproducible in team environments.",
+              "code_examples": [
+                {
+                  "language": "Python",
+                  "code": "class FeaturePipeline:\n    def __init__(self, steps):\n        self.steps = steps\n    def run(self, data):\n        for step in self.steps:\n            data = step(data)\n        return data"
+                },
+                {
+                  "language": "SQL",
+                  "code": "SELECT user_id, COUNT(*) AS sessions, AVG(duration) AS avg_duration\nFROM app_sessions\nGROUP BY user_id;"
+                }
+              ],
+              "exercises": [
+                {
+                  "question": "Design a class with fit and transform methods for preprocessing."
+                },
+                {
+                  "question": "List three checks for pipeline reproducibility."
+                }
+              ],
+              "expected_output": "A modular pipeline design and reusable preprocessing code."
+            }
+          ],
+          "projects": [
+            {
+              "title": "Reproducible ML Pipeline",
+              "description": "Build an end-to-end training pipeline with configurable steps.",
+              "deliverables": [
+                "Pipeline code",
+                "Run configuration",
+                "Evaluation report"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Exploratory Data Analysis (EDA)",
+          "level": "Intermediate",
+          "mini_project": "Create a full EDA report on a raw dataset.",
+          "lessons": [
+            {
+              "title": "Data Cleaning and Feature Understanding",
+              "explanation": "EDA reveals quality issues, distribution patterns, and feature relationships before modeling.",
+              "code_examples": [
+                {
+                  "language": "Python",
+                  "code": "import pandas as pd\n\ndf = pd.read_csv('train.csv')\ndf = df.drop_duplicates()\nprint(df.describe())"
+                },
+                {
+                  "language": "SQL",
+                  "code": "SELECT feature_bucket, AVG(target) AS target_rate\nFROM model_features\nGROUP BY feature_bucket;"
+                }
+              ],
+              "exercises": [
+                {
+                  "question": "Detect target leakage risks in a sample dataset."
+                },
+                {
+                  "question": "List top 5 candidate features with reason."
+                }
+              ],
+              "expected_output": "EDA summary with charts, quality checks, and feature hypotheses."
+            }
+          ],
+          "projects": [
+            {
+              "title": "EDA Case Study",
+              "description": "Deliver a full EDA package with actionable next steps for modeling.",
+              "deliverables": [
+                "Data quality log",
+                "Charts",
+                "Modeling hypotheses"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Machine Learning",
+          "level": "Intermediate",
+          "mini_project": "Train and compare baseline ML models.",
+          "lessons": [
+            {
+              "title": "Regression, Classification, Clustering",
+              "explanation": "This lesson introduces supervised and unsupervised modeling patterns and when to use each in real product contexts.",
+              "code_examples": [
+                {
+                  "language": "Python",
+                  "code": "from sklearn.ensemble import RandomForestClassifier\nmodel = RandomForestClassifier(n_estimators=200, random_state=42)"
+                },
+                {
+                  "language": "SQL",
+                  "code": "SELECT user_id, SUM(activity_count) AS total_activity\nFROM user_activity\nGROUP BY user_id;"
+                }
+              ],
+              "exercises": [
+                {
+                  "question": "Train baseline logistic regression and random forest, then compare metrics."
+                },
+                {
+                  "question": "Choose clustering approach for customer segmentation and justify."
+                }
+              ],
+              "expected_output": "A benchmark comparison across baseline models."
+            }
+          ],
+          "projects": [
+            {
+              "title": "Prediction Model",
+              "description": "Build a production-style prediction workflow from features to evaluation.",
+              "deliverables": [
+                "Feature pipeline",
+                "Model training",
+                "Model card"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Model Evaluation",
+          "level": "Advanced",
+          "mini_project": "Create a model evaluation toolkit notebook.",
+          "lessons": [
+            {
+              "title": "Metrics and Cross-validation",
+              "explanation": "Use precision, recall, F1, ROC-AUC, and cross-validation to estimate reliable model performance and risk tradeoffs.",
+              "code_examples": [
+                {
+                  "language": "Python",
+                  "code": "from sklearn.model_selection import cross_val_score\nfrom sklearn.metrics import classification_report\nprint('Use CV and per-class metrics for robust evaluation')"
+                },
+                {
+                  "language": "SQL",
+                  "code": "SELECT fold_id, AVG(metric_value) AS avg_metric\nFROM cv_results\nGROUP BY fold_id;"
+                }
+              ],
+              "exercises": [
+                {
+                  "question": "Explain why accuracy is weak for imbalanced classes."
+                },
+                {
+                  "question": "Compare train-test split against 5-fold CV results."
+                }
+              ],
+              "expected_output": "Metric report with threshold discussion and CV stability notes."
+            }
+          ],
+          "projects": [
+            {
+              "title": "Evaluation Framework",
+              "description": "Build reusable evaluation utilities for multiple classification models.",
+              "deliverables": [
+                "Metrics utility functions",
+                "Plots",
+                "Threshold recommendations"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Deep Learning Basics",
+          "level": "Advanced",
+          "mini_project": "Train a neural network baseline and compare to classical model.",
+          "lessons": [
+            {
+              "title": "Neural Networks with TensorFlow/PyTorch",
+              "explanation": "Understand layers, activations, optimization, and practical training loops for deep learning experiments.",
+              "code_examples": [
+                {
+                  "language": "Python",
+                  "code": "import tensorflow as tf\nmodel = tf.keras.Sequential([\n  tf.keras.layers.Dense(64, activation='relu'),\n  tf.keras.layers.Dense(1, activation='sigmoid')\n])"
+                },
+                {
+                  "language": "SQL",
+                  "code": "SELECT feature_1, feature_2, target\nFROM training_dataset\nWHERE split = 'train';"
+                }
+              ],
+              "exercises": [
+                {
+                  "question": "Plot training and validation loss to identify overfitting."
+                },
+                {
+                  "question": "List two regularization methods and where to apply them."
+                }
+              ],
+              "expected_output": "A trained neural model with learning curve interpretation."
+            }
+          ],
+          "projects": [
+            {
+              "title": "Deep Learning Baseline",
+              "description": "Train and evaluate a neural model and document experiment outcomes.",
+              "deliverables": [
+                "Training script",
+                "Evaluation metrics",
+                "Experiment summary"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Projects",
+          "level": "Advanced",
+          "mini_project": "Ship two portfolio-ready data science projects.",
+          "lessons": [],
+          "projects": [
+            {
+              "title": "Recommendation System",
+              "description": "Build collaborative filtering or content-based recommendation baseline.",
+              "deliverables": [
+                "Recommendation notebook",
+                "Offline metrics",
+                "Product suggestions"
+              ]
+            },
+            {
+              "title": "End-to-end ML Pipeline",
+              "description": "Create automated flow from ingest to prediction serving prototype.",
+              "deliverables": [
+                "Pipeline code",
+                "Service endpoint",
+                "Monitoring ideas"
+              ]
+            }
+          ]
+        }
+      ],
+      "capstone_projects": [
+        "Credit Risk Scoring System",
+        "Personalized Recommendation Engine",
+        "Churn Prediction MLOps Pipeline"
+      ]
+    },
+    {
+      "name": "AI Engineer",
+      "description": "Career-focused track on applied engineering for ML, LLMs, CV, MLOps, and scalable AI architecture.",
+      "modules": [
+        {
+          "name": "Programming & DSA (Applied)",
+          "level": "Beginner",
+          "mini_project": "Optimize a preprocessing utility with benchmark report.",
+          "lessons": [
+            {
+              "title": "Problem Solving and Optimization",
+              "explanation": "Applied DSA helps optimize AI workflows, especially preprocessing, indexing, and retrieval operations.",
+              "code_examples": [
+                {
+                  "language": "Python",
+                  "code": "def top_k_tokens(tokens, k):\n    freq = {}\n    for t in tokens:\n        freq[t] = freq.get(t, 0) + 1\n    return sorted(freq.items(), key=lambda x: x[1], reverse=True)[:k]"
+                },
+                {
+                  "language": "SQL",
+                  "code": "SELECT token, COUNT(*) AS freq\nFROM token_logs\nGROUP BY token\nORDER BY freq DESC\nLIMIT 10;"
+                }
+              ],
+              "exercises": [
+                {
+                  "question": "Implement a cache for repeated embedding lookups."
+                },
+                {
+                  "question": "Profile a slow function and propose two improvements."
+                }
+              ],
+              "expected_output": "Optimized utility with benchmark before/after measurements."
+            }
+          ],
+          "projects": [
+            {
+              "title": "Preprocessing Optimizer",
+              "description": "Build an optimized text preprocessing service with complexity analysis.",
+              "deliverables": [
+                "Optimized code",
+                "Benchmarks",
+                "Complexity notes"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Machine Learning & Deep Learning",
+          "level": "Intermediate",
+          "mini_project": "Build an experiment-tracked training pipeline.",
+          "lessons": [
+            {
+              "title": "Advanced Models and Training Pipelines",
+              "explanation": "Use advanced models and structured experiment tracking to improve performance while keeping reproducibility.",
+              "code_examples": [
+                {
+                  "language": "Python",
+                  "code": "import mlflow\nmlflow.start_run()\nmlflow.log_param('model', 'xgboost')\nmlflow.log_metric('auc', 0.91)\nmlflow.end_run()"
+                },
+                {
+                  "language": "SQL",
+                  "code": "INSERT INTO experiment_metrics(run_id, metric_name, metric_value)\nVALUES ('run_001', 'auc', 0.91);"
+                }
+              ],
+              "exercises": [
+                {
+                  "question": "Track and compare 3 runs with different hyperparameters."
+                },
+                {
+                  "question": "Design a feature table schema for training data versioning."
+                }
+              ],
+              "expected_output": "Tracked experiments with reproducible model selection."
+            }
+          ],
+          "projects": [
+            {
+              "title": "Experiment Registry Pipeline",
+              "description": "Create an end-to-end pipeline with model versioning and evaluation logging.",
+              "deliverables": [
+                "Training pipeline",
+                "Experiment logs",
+                "Best model report"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "NLP & LLMs",
+          "level": "Intermediate",
+          "mini_project": "Build a retrieval-augmented chatbot prototype.",
+          "lessons": [
+            {
+              "title": "Transformers, Text Generation, Chatbot Systems",
+              "explanation": "This lesson covers transformer intuition, prompt design, retrieval context, and practical chatbot system flow.",
+              "code_examples": [
+                {
+                  "language": "Python",
+                  "code": "def build_chat_prompt(query, context):\n    return f'Context: {context}\\nQuestion: {query}\\nAnswer clearly.'"
+                },
+                {
+                  "language": "SQL",
+                  "code": "SELECT id, content\nFROM knowledge_base\nWHERE topic = 'billing'\nLIMIT 5;"
+                }
+              ],
+              "exercises": [
+                {
+                  "question": "Design a fallback response when retrieval returns no relevant context."
+                },
+                {
+                  "question": "Write a safe prompt template for concise tutoring responses."
+                }
+              ],
+              "expected_output": "A chatbot prompt+retrieval design that handles common failure modes."
+            }
+          ],
+          "projects": [
+            {
+              "title": "LLM Tutor Assistant",
+              "description": "Build a contextual lesson assistant with retrieval and debugging support.",
+              "deliverables": [
+                "Prompt templates",
+                "Retrieval pipeline",
+                "Quality evaluation"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Computer Vision",
+          "level": "Intermediate",
+          "mini_project": "Deploy a CV demo service for image tasks.",
+          "lessons": [
+            {
+              "title": "Image Classification and Object Detection",
+              "explanation": "Learn practical CV workflow from data preparation to evaluation with classification and detection tasks.",
+              "code_examples": [
+                {
+                  "language": "Python",
+                  "code": "import torchvision.transforms as T\ntransform = T.Compose([T.Resize((224,224)), T.ToTensor()])\nprint(transform)"
+                },
+                {
+                  "language": "SQL",
+                  "code": "SELECT image_id, label, split\nFROM image_manifest\nWHERE split IN ('train', 'val');"
+                }
+              ],
+              "exercises": [
+                {
+                  "question": "Create train/validation split checks for class balance."
+                },
+                {
+                  "question": "Define IoU and explain how it affects detection quality."
+                }
+              ],
+              "expected_output": "A baseline CV experiment with dataset checks and evaluation metrics."
+            }
+          ],
+          "projects": [
+            {
+              "title": "Object Detection Prototype",
+              "description": "Train and demo an object detection pipeline on a labeled sample dataset.",
+              "deliverables": [
+                "Training setup",
+                "Inference demo",
+                "Metric report"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "MLOps & Deployment",
+          "level": "Advanced",
+          "mini_project": "Containerize and deploy a model API with CI checks.",
+          "lessons": [
+            {
+              "title": "Model Serving, Docker, CI/CD",
+              "explanation": "MLOps ensures reliable delivery of AI systems. You will serve models via FastAPI, containerize them, and automate checks.",
+              "code_examples": [
+                {
+                  "language": "Python",
+                  "code": "from fastapi import FastAPI\napp = FastAPI()\n\n@app.post('/predict')\ndef predict(payload: dict):\n    return {'prediction': 'ok'}"
+                },
+                {
+                  "language": "SQL",
+                  "code": "SELECT model_version, COUNT(*) AS requests\nFROM inference_logs\nGROUP BY model_version;"
+                }
+              ],
+              "exercises": [
+                {
+                  "question": "Design API validation and error handling for inference requests."
+                },
+                {
+                  "question": "Write CI steps for lint, test, build, and deploy."
+                }
+              ],
+              "expected_output": "A deployment-ready model service workflow."
+            }
+          ],
+          "projects": [
+            {
+              "title": "Production Model Service",
+              "description": "Deploy a FastAPI model service with Docker and CI validation.",
+              "deliverables": [
+                "Dockerized service",
+                "CI pipeline",
+                "Runbook"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "AI System Design",
+          "level": "Advanced",
+          "mini_project": "Design a scalable AI architecture document.",
+          "lessons": [
+            {
+              "title": "Scalable AI Architecture and Real-world Pipelines",
+              "explanation": "Designing AI systems requires balancing latency, cost, reliability, and model quality. This lesson covers architecture patterns and governance.",
+              "code_examples": [
+                {
+                  "language": "Python",
+                  "code": "architecture = {'gateway': True, 'retriever': 'vector_db', 'llm': 'managed', 'cache': 'redis'}\nprint(architecture)"
+                },
+                {
+                  "language": "SQL",
+                  "code": "SELECT service_name, AVG(latency_ms) AS avg_latency\nFROM service_metrics\nGROUP BY service_name;"
+                }
+              ],
+              "exercises": [
+                {
+                  "question": "Draw architecture for 10k daily active assistant users."
+                },
+                {
+                  "question": "Define fallback strategy for LLM provider outage."
+                }
+              ],
+              "expected_output": "Architecture design with scaling decisions and failure handling."
+            }
+          ],
+          "projects": [
+            {
+              "title": "AI Architecture Blueprint",
+              "description": "Produce a full design for a scalable AI product pipeline with observability.",
+              "deliverables": [
+                "Architecture diagram",
+                "Service responsibilities",
+                "SLO/SLA plan"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Projects",
+          "level": "Advanced",
+          "mini_project": "Build one complete AI SaaS MVP.",
+          "lessons": [],
+          "projects": [
+            {
+              "title": "ChatGPT-like Assistant",
+              "description": "Build a full assistant with context retrieval and conversation UI.",
+              "deliverables": [
+                "Assistant backend",
+                "Frontend chat",
+                "Evaluation checklist"
+              ]
+            },
+            {
+              "title": "Resume Analyzer",
+              "description": "Create an AI app that parses resumes and returns skill-fit feedback.",
+              "deliverables": [
+                "Parser pipeline",
+                "Scoring logic",
+                "Feedback UI"
+              ]
+            },
+            {
+              "title": "AI SaaS Application",
+              "description": "Ship an AI-enabled SaaS app with auth, usage tracking, and deployable stack.",
+              "deliverables": [
+                "SaaS architecture",
+                "Usage analytics",
+                "Deployment setup"
+              ]
+            }
+          ]
+        }
+      ],
+      "capstone_projects": [
+        "Enterprise AI Assistant Platform",
+        "Resume Intelligence SaaS",
+        "Multimodal AI Service"
+      ]
+    }
+  ]
+}

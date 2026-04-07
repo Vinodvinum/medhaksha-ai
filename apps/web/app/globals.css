@@ -1,0 +1,38 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-light: #f4f7fb;
+  --bg-dark: #020617;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(circle at 8% 10%, rgba(20, 184, 166, 0.12), transparent 24%),
+    radial-gradient(circle at 94% 12%, rgba(59, 130, 246, 0.13), transparent 26%),
+    var(--bg-light);
+  color: #0f172a;
+}
+
+.dark body {
+  background:
+    radial-gradient(circle at 12% 8%, rgba(20, 184, 166, 0.16), transparent 24%),
+    radial-gradient(circle at 92% 16%, rgba(99, 102, 241, 0.16), transparent 24%),
+    var(--bg-dark);
+  color: #e2e8f0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+::selection {
+  background: rgba(15, 118, 110, 0.18);
+}
